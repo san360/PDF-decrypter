@@ -1,0 +1,19 @@
+# Environment
+.env
+venv/
+__pycache__/
+*.py[cod]
+
+# PDF files
+*.pdf
+
+# Temp output
+temp/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

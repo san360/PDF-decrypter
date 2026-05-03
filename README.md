@@ -1,20 +1,20 @@
 # PDF Password Remover and Decrypter
 
-A powerful Python tool to remove password protection, unlock, and decrypt PDF files using `pikepdf`. This tool helps you remove passwords from protected PDF documents, unlock secured PDFs, and decrypt encrypted PDF files easily.
+A powerful Python tool to remove password protection, unlock, and decrypt PDF files using `pypdf`. This tool helps you remove passwords from protected PDF documents, unlock secured PDFs, and decrypt encrypted PDF files easily.
 
 ## Features
 
 - Remove PDF passwords and security restrictions
 - Unlock password-protected PDF files
 - Decrypt secured PDF documents
-- Simple and easy-to-use command-line interface
-- Works with most PDF security methods
+- Simple command-line interface and Flask web UI
+- Preserves original PDF structure including fonts and non-Latin scripts (Hindi, etc.)
+- Reads password from `.env` file, CLI argument, or web UI input
 - Fast and efficient processing
 
 ## Prerequisites
 
 - Python 3.x
-- pikepdf library
 
 ## Installation
 
@@ -35,25 +35,38 @@ source venv/bin/activate
 
 3. Install the required packages:
 ```bash
-pip install pikepdf
+pip install -r requirements.txt
 ```
 
 ## Usage
 
-1. Place your password-protected PDF file in the same directory as `unlocker.py`
+### Command Line
 
-2. Run the script:
 ```bash
-python unlocker.py
+python unlocker.py <pdf_file> [password]
 ```
 
-3. The unlocked PDF will be saved in the `temp` folder as `unlocked.pdf`
+If no password is provided, it reads from `PDF_PASSWORD` in the `.env` file.
+
+### Flask Web App
+
+```bash
+python app.py
+```
+
+Open `http://localhost:5000` in your browser, upload your PDF and enter the password.
+
+### Environment File
+
+Create a `.env` file with your default password:
+```
+PDF_PASSWORD=your_password_here
+```
 
 ## Notes
 
-- Make sure your PDF file is named correctly as referenced in the script
-- The script will create a `temp` directory if it doesn't exist
-- The unlocked PDF will be saved as `unlocked.pdf` in the `temp` directory
+- The unlocked PDF is saved in the `temp` directory with the original filename
+- The script will create the `temp` directory if it doesn't exist
 
 ## License
 
